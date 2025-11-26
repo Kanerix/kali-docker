@@ -1,0 +1,25 @@
+services:
+  kalilinux:
+    restart: unless-stopped
+    privileged: true
+    platform: linux/amd64
+    network_mode: host
+    container_name: kalilinux
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - KAIL_PASSWORD=${PASSWORD:-kalilinux}
+    environment:
+      - SHELL=/bin/bash
+      - TZ=${TZ:-UTC}
+    volumes:
+      - .:/home/kali/Desktop
+      - kali-home:/home/kali
+    entrypoint: ["/bin/bash"]
+    stdin_open: true
+    tty: true
+
+volumes:
+  kali-home:
+
